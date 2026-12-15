@@ -92,6 +92,9 @@ are official project or vendor documentation unless otherwise indicated.
 - **Production boundary**: This is a first-party challenge issuer, not a general OAuth/OIDC
   identity provider. For production or third-party clients, use a standards-compliant issuer
   instead of extending the local token endpoint.
+- **Password policy**: Require at least eight characters with uppercase and lowercase letters,
+  a digit, and a non-alphanumeric symbol. Enforce this in FluentValidation and configure
+  Identity with the same requirements; login does not reapply registration policy.
 - **API documentation**: Use Swashbuckle/Swagger UI with an HTTP Bearer security scheme. On
   .NET 9 and later, Swashbuckle is an explicit community package rather than a default template
   dependency.

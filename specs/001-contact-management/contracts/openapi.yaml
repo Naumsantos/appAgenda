@@ -178,6 +178,8 @@ paths:
       responses:
         '204':
           description: Contact soft-deleted
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
         '401':
           $ref: '#/components/responses/UnauthorizedProblem'
         '404':
@@ -195,6 +197,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contact'
+        '400':
+          $ref: '#/components/responses/ValidationProblem'
         '401':
           $ref: '#/components/responses/UnauthorizedProblem'
         '404':
@@ -280,6 +284,8 @@ components:
         password:
           type: string
           format: password
+          minLength: 8
+          description: Minimum 8 characters including upper/lowercase letters, a digit, and a symbol.
     LoginRequest:
       type: object
       required: [email, password]

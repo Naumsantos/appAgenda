@@ -213,6 +213,7 @@ SC-001 e SC-007 sao metas de sucesso do usuario para avaliacao pos-lancamento, n
 ## Assumptions
 
 - A aplicacao gerencia cadastro de contas e entrada por email e senha; recuperacao de senha nao faz parte do escopo atual.
+- Senhas de cadastro exigem pelo menos oito caracteres, com letra maiuscula, letra minuscula, digito e simbolo.
 - Cada contato tem um unico nome e pode ter varios emails e telefones; emails e telefones nao podem pertencer a contatos ativos diferentes.
 - Nomes sao comparados sem diferenciar maiusculas/minusculas e com distincao de acentos, inclusive ao combinar dados durante a restauracao.
 - A pagina inicial exibe dez contatos por padrao.
