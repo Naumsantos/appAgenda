@@ -47,12 +47,12 @@ function submit(): void {
     <InputText id="contact-name" v-model="form.name" autocomplete="name" required />
 
     <fieldset>
-      <legend>Emails</legend>
+      <legend>E-mails</legend>
       <div v-for="index in form.emails.length" :key="index" class="contact-value-row">
         <InputText
           v-model="form.emails[index - 1]"
           :id="`contact-email-${index - 1}`"
-          :aria-label="`Email ${index}`"
+          :aria-label="`E-mail ${index}`"
           type="email"
           autocomplete="email"
         />
@@ -65,7 +65,7 @@ function submit(): void {
       </div>
       <Button
         type="button"
-        label="Adicionar email"
+        label="Adicionar e-mail"
         severity="secondary"
         @click="form.emails.push('')"
       />

@@ -60,8 +60,8 @@ internal static class ContactResponseLoader
                 row.Name,
                 emailsByContact.GetValueOrDefault(row.Id, []),
                 phonesByContact.GetValueOrDefault(row.Id, []),
-                row.CreatedAtUtc,
-                row.UpdatedAtUtc))
+                row.CreatedAtUtcOffset,
+                row.UpdatedAtUtcOffset))
             .ToArray();
     }
 

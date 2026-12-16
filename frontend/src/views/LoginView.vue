@@ -9,6 +9,9 @@ const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
 const error = ref('')
+const notice = typeof route.query.redirect === 'string'
+  ? 'Entre na sua conta para acessar a página solicitada.'
+  : ''
 
 async function login(credentials: { email: string; password: string }): Promise<void> {
   loading.value = true
@@ -34,6 +37,12 @@ function getRedirectPath(): string {
 
 <template>
   <main class="auth-page">
-    <AuthForm mode="login" :loading="loading" :error="error" @submit="login" />
+    <AuthForm
+      mode="login"
+      :loading="loading"
+      :error="error"
+      :notice="notice"
+      @submit="login"
+    />
   </main>
 </template>
