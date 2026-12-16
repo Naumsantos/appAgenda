@@ -11,6 +11,7 @@ import { useContactsStore } from '../stores/contactsStore'
 import ContactDeleteAction from '../components/ContactDeleteAction.vue'
 
 const contactsStore = useContactsStore()
+const feedback = ref(contactsStore.consumeFeedback())
 const searchInput = ref('')
 const sortByInput = ref<'name' | 'createdAt'>('name')
 const sortDirectionInput = ref<'asc' | 'desc'>('asc')
@@ -21,6 +22,11 @@ onMounted(() => {
 
 async function submitSearch(): Promise<void> {
   await contactsStore.searchContacts(searchInput.value)
+}
+
+async function clearSearch(): Promise<void> {
+  searchInput.value = ''
+  await contactsStore.searchContacts('')
 }
 
 async function applySort(): Promise<void> {
@@ -34,6 +40,9 @@ async function changePage(event: { page: number }): Promise<void> {
 
 <template>
   <main class="page-content">
+    <Message v-if="feedback" severity="success" :closable="false">
+      {{ feedback }}
+    </Message>
     <header class="contacts-header">
       <div>
         <h1>Minha agenda</h1>
@@ -44,9 +53,10 @@ async function changePage(event: { page: number }): Promise<void> {
     </header>
 
     <form class="contacts-search" @submit.prevent="submitSearch">
-      <label for="contact-search">Buscar por nome ou email</label>
+      <label for="contact-search">Buscar por nome ou e-mail</label>
       <InputText id="contact-search" v-model="searchInput" type="search" />
       <Button type="submit" label="Buscar" />
+      <Button type="button" label="Limpar busca" @click="clearSearch" />
     </form>
 
     <div class="contacts-sort">
@@ -64,16 +74,17 @@ async function changePage(event: { page: number }): Promise<void> {
     </div>
 
     <p v-if="contactsStore.loading" role="status">Carregando contatos...</p>
-    <Message v-else-if="contactsStore.error" severity="error" :closable="false">
-      {{ contactsStore.error }}
-    </Message>
+    <div v-else-if="contactsStore.error" class="contacts-error">
+      <Message severity="error" :closable="false">{{ contactsStore.error }}</Message>
+      <Button type="button" label="Tentar novamente" @click="contactsStore.load" />
+    </div>
     <p v-else-if="contactsStore.pageData?.items.length === 0" class="contacts-empty">
       Nenhum contato encontrado.
     </p>
     <template v-else-if="contactsStore.pageData">
       <DataTable :value="contactsStore.pageData.items" data-key="id">
         <Column field="name" header="Nome" />
-        <Column header="Emails">
+        <Column header="E-mails">
           <template #body="{ data }">{{ data.emails.join(', ') }}</template>
         </Column>
         <Column header="Telefones">

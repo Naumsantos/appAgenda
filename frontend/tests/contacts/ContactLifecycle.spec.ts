@@ -112,7 +112,7 @@ describe('Contact lifecycle components', () => {
       ?.trigger('click')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('No values are available to restore.')
+    expect(wrapper.text()).toContain('Não há e-mails ou telefones disponíveis para restaurar.')
     expect(wrapper.text()).toContain('Deleted Example')
   })
 })

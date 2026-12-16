@@ -15,6 +15,7 @@ export const useContactsStore = defineStore('contacts', () => {
   const sortDirection = ref<ContactPageQuery['sortDirection']>('asc')
   const loading = ref(false)
   const error = ref('')
+  const feedback = ref('')
 
   async function load(): Promise<void> {
     loading.value = true
@@ -57,6 +58,16 @@ export const useContactsStore = defineStore('contacts', () => {
     await load()
   }
 
+  function setFeedback(message: string): void {
+    feedback.value = message
+  }
+
+  function consumeFeedback(): string {
+    const message = feedback.value
+    feedback.value = ''
+    return message
+  }
+
   return {
     pageData,
     page,
@@ -66,9 +77,12 @@ export const useContactsStore = defineStore('contacts', () => {
     sortDirection,
     loading,
     error,
+    feedback,
     load,
     searchContacts,
     changePage,
     changeSort,
+    setFeedback,
+    consumeFeedback,
   }
 })

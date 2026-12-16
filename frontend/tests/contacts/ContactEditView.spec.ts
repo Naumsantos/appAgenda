@@ -66,7 +66,7 @@ describe('ContactEditView', () => {
     await wrapper.get('form').trigger('submit')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('An email already belongs to a contact.')
+    expect(wrapper.text()).toContain('Este e-mail já pertence a outro contato.')
   })
 })
 

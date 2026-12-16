@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import Button from 'primevue/button'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
@@ -59,7 +60,10 @@ async function restore(contact: Contact): Promise<void> {
 
 <template>
   <main class="page-content">
-    <h1>Contatos excluídos</h1>
+    <header class="page-header">
+      <h1>Contatos excluídos</h1>
+      <RouterLink to="/contacts">Voltar para agenda</RouterLink>
+    </header>
     <Message v-if="feedback" severity="success" :closable="false">{{ feedback }}</Message>
     <Message v-if="error" severity="error" :closable="false">{{ error }}</Message>
     <p v-if="loading" role="status">Carregando contatos excluídos...</p>
@@ -69,7 +73,7 @@ async function restore(contact: Contact): Promise<void> {
     <template v-else-if="pageData">
       <DataTable :value="pageData.items" data-key="id">
         <Column field="name" header="Nome" />
-        <Column header="Emails">
+        <Column header="E-mails">
           <template #body="{ data }">{{ data.emails.join(', ') }}</template>
         </Column>
         <Column header="Telefones">

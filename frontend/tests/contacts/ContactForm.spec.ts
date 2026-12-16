@@ -29,11 +29,11 @@ describe('ContactForm', () => {
       global: { plugins: [[PrimeVue, { theme: { preset: Aura } }]] },
     })
 
-    await wrapper.find('input[aria-label="Email 1"]').setValue('first@example.com')
+    await wrapper.find('input[aria-label="E-mail 1"]').setValue('first@example.com')
     await wrapper.find('input[aria-label="Telefone 1"]').setValue('(11) 98765-4321')
-    await wrapper.findAll('button').find((button) => button.text() === 'Adicionar email')?.trigger('click')
+    await wrapper.findAll('button').find((button) => button.text() === 'Adicionar e-mail')?.trigger('click')
     await wrapper.findAll('button').find((button) => button.text() === 'Adicionar telefone')?.trigger('click')
-    await wrapper.find('input[aria-label="Email 2"]').setValue('second@example.com')
+    await wrapper.find('input[aria-label="E-mail 2"]').setValue('second@example.com')
     await wrapper.find('input[aria-label="Telefone 2"]').setValue('(21) 98765-4321')
     await wrapper.find('form').trigger('submit')
 
@@ -51,12 +51,12 @@ describe('ContactForm', () => {
       props: {
         loading: false,
         submitLabel: 'Salvar contato',
-        error: 'An email already belongs to an active contact.',
+        error: 'Este e-mail já pertence a um contato ativo.',
       },
       global: { plugins: [[PrimeVue, { theme: { preset: Aura } }]] },
     })
 
-    expect(wrapper.text()).toContain('An email already belongs to an active contact.')
+    expect(wrapper.text()).toContain('Este e-mail já pertence a um contato ativo.')
   })
 
   it('creates a contact and navigates to the contact list on success', async () => {
@@ -89,7 +89,7 @@ describe('ContactForm', () => {
     })
 
     await wrapper.find('#contact-name').setValue('Example Contact')
-    await wrapper.find('input[aria-label="Email 1"]').setValue('person@example.com')
+    await wrapper.find('input[aria-label="E-mail 1"]').setValue('person@example.com')
     await wrapper.find('input[aria-label="Telefone 1"]').setValue('(11) 98765-4321')
     await wrapper.find('form').trigger('submit')
     await flushPromises()

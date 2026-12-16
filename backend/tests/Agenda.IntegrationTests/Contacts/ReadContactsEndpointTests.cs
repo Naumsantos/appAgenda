@@ -85,6 +85,30 @@ public sealed class ReadContactsEndpointTests(PostgresFixture postgresFixture)
     }
 
     [Fact]
+    public async Task Get_contacts_searches_names_without_case_or_diacritic_differences()
+    {
+        await CreateContactAsync(
+            _client,
+            "João da Silva",
+            "joao@example.com",
+            "11987654321");
+        await CreateContactAsync(
+            _client,
+            "José da Silva",
+            "jose@example.com",
+            "21987654321");
+
+        var response = await _client.GetAsync("/api/contacts?search=JOAO");
+        var page = await response.Content.ReadFromJsonAsync<ContactPageResponse>();
+
+        response.StatusCode.Should().Be(
+            HttpStatusCode.OK,
+            "response was {0}",
+            await response.Content.ReadAsStringAsync());
+        page!.Items.Should().ContainSingle().Which.Name.Should().Be("João da Silva");
+    }
+
+    [Fact]
     public async Task Get_contacts_honors_descending_name_sort()
     {
         await CreateContactAsync(_client, "Alpha Contact", "alpha@example.com", "11987654321");

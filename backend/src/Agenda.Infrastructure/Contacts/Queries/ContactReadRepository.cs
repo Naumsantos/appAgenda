@@ -8,6 +8,8 @@ namespace Agenda.Infrastructure.Contacts.Queries;
 public sealed class ContactReadRepository(IDbConnectionFactory connectionFactory)
     : IContactReadRepository
 {
+    private const string AccentCharacters = "áàâãäéêëíïóôõöúüç";
+    private const string UnaccentedCharacters = "aaaaaeeeiioooouuc";
     private const string ActiveContactFilter =
         "\"DeletedAtUtc\" IS NULL AND \"MergedIntoContactId\" IS NULL";
 
@@ -26,20 +28,23 @@ public sealed class ContactReadRepository(IDbConnectionFactory connectionFactory
             query.PageSize,
             Offset = (long)(query.Page - 1) * query.PageSize
         };
+        var normalizedSearch = NormalizeForSearch("@Search");
+        var normalizedName = NormalizeForSearch("c.\"Name\"");
+        var normalizedEmail = NormalizeForSearch("e.\"NormalizedEmail\"");
         var filter = $"""
             FROM "Contacts" AS c
             WHERE c."UserId" = @UserId
               AND c.{ActiveContactFilter}
               AND (
                   @Search IS NULL
-                  OR STRPOS(LOWER(c."Name"), LOWER(@Search)) > 0
+                  OR STRPOS({normalizedName}, {normalizedSearch}) > 0
                   OR EXISTS (
                       SELECT 1
                       FROM "ContactEmails" AS e
                       WHERE e."ContactId" = c."Id"
                         AND e."UserId" = @UserId
                         AND e."IsActive" = TRUE
-                        AND STRPOS(LOWER(e."NormalizedEmail"), LOWER(@Search)) > 0
+                        AND STRPOS({normalizedEmail}, {normalizedSearch}) > 0
                   )
               )
             """;
@@ -129,8 +134,8 @@ public sealed class ContactReadRepository(IDbConnectionFactory connectionFactory
             row.Name,
             emails.AsList(),
             phones.AsList(),
-            row.CreatedAtUtc,
-            row.UpdatedAtUtc);
+            row.CreatedAtUtcOffset,
+            row.UpdatedAtUtcOffset);
     }
 
     private static string GetOrderBy(string sortBy, string sortDirection)
@@ -144,4 +149,7 @@ public sealed class ContactReadRepository(IDbConnectionFactory connectionFactory
 
         return $"c.{sortColumn} {direction}, c.\"Id\" ASC";
     }
+
+    private static string NormalizeForSearch(string expression) =>
+        $"TRANSLATE(LOWER({expression}), '{AccentCharacters}', '{UnaccentedCharacters}')";
 }

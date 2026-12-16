@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import ContactListView from '../../src/views/ContactListView.vue'
 import { useContactsStore } from '../../src/stores/contactsStore'
+import { primeVueLocale } from '../../src/primevueLocale'
 
 const page = {
   items: [
@@ -76,7 +77,7 @@ describe('ContactListView', () => {
     const { wrapper } = await mountList()
     await flushPromises()
 
-    expect(wrapper.text()).toContain('The service is temporarily unavailable.')
+    expect(wrapper.text()).toContain('Não foi possível concluir a solicitação. Tente novamente.')
   })
 
   it('searches and sorts on the server, resets search pagination, and navigates pages', async () => {
@@ -110,7 +111,7 @@ describe('ContactListView', () => {
     expect(sortUrl.searchParams.get('sortBy')).toBe('createdAt')
     expect(sortUrl.searchParams.get('sortDirection')).toBe('desc')
 
-    await wrapper.get('button[aria-label="Next Page"]').trigger('click')
+    await wrapper.get('button[aria-label="Próxima página"]').trigger('click')
     await flushPromises()
     expect(new URL(requestedUrls[3], 'http://localhost').searchParams.get('page')).toBe('2')
   })
@@ -133,7 +134,7 @@ async function mountList() {
   await router.isReady()
   const wrapper = mount(ContactListView, {
     global: {
-      plugins: [pinia, router, [PrimeVue, { theme: { preset: Aura } }]],
+      plugins: [pinia, router, [PrimeVue, { locale: primeVueLocale, theme: { preset: Aura } }]],
     },
   })
 

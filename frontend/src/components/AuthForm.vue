@@ -17,6 +17,7 @@ const props = defineProps<{
   mode: AuthMode
   loading: boolean
   error?: string
+  notice?: string
 }>()
 const emit = defineEmits<{
   submit: [credentials: Credentials]
@@ -35,11 +36,12 @@ function submit(): void {
     <p class="auth-description">
       {{ isRegister ? 'Crie sua conta para organizar seus contatos.' : 'Acesse sua agenda de contatos.' }}
     </p>
+    <Message v-if="notice" severity="info" :closable="false">{{ notice }}</Message>
 
     <form class="auth-form" @submit.prevent="submit">
       <Message v-if="error" severity="error" :closable="false">{{ error }}</Message>
 
-      <label for="email">Email</label>
+      <label for="email">E-mail</label>
       <InputText
         id="email"
         v-model="credentials.email"
@@ -51,6 +53,7 @@ function submit(): void {
       <label for="password">Senha</label>
       <Password
         input-id="password"
+        aria-label="Senha"
         v-model="credentials.password"
         :feedback="false"
         :toggle-mask="true"
@@ -58,7 +61,28 @@ function submit(): void {
           autocomplete: isRegister ? 'new-password' : 'current-password',
           required: true,
         }"
-      />
+      >
+        <template #unmaskicon="{ toggleCallback }">
+          <button
+            type="button"
+            class="password-visibility-toggle"
+            aria-label="Mostrar senha"
+            @click="toggleCallback"
+          >
+            Mostrar
+          </button>
+        </template>
+        <template #maskicon="{ toggleCallback }">
+          <button
+            type="button"
+            class="password-visibility-toggle"
+            aria-label="Ocultar senha"
+            @click="toggleCallback"
+          >
+            Ocultar
+          </button>
+        </template>
+      </Password>
 
       <Button
         type="submit"
